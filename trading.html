@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ProCripiqBot — Live Fleet Telemetry</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -20,6 +22,8 @@
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   .nav-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-icon { width: 26px; height: 26px; }
   .nav-logo span { color: #00D4FF; }
   .nav-links { display: flex; gap: 32px; }
   .nav-links a { color: #9CA3AF; font-size: 14px; font-weight: 500; transition: color 0.2s; }
@@ -189,11 +193,12 @@
 <body>
 
 <nav class="nav">
-  <a href="index.html" class="nav-logo">Pro<span>Cripiq</span></a>
+  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="" class="nav-icon">Pro<span>Cripiq</span></a>
   <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="trading.html" class="active">Trading</a>
     <a href="data.html">Data</a>
+    <a href="software.html">Software</a>
     <a href="design.html">Design</a>
     <a href="events.html">Events</a>
   </div>
