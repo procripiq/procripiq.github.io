@@ -3,388 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCripiq — Trading & Design</title>
+<title>ProCripiq — Trading, Data, Software, Design & Events</title>
+<meta name="description" content="ProCripiq is a multi-disciplinary studio — automated trading systems, open market data and software, plus design and events for nightlife culture.">
+<meta property="og:title" content="ProCripiq — Turning market noise into signal">
+<meta property="og:description" content="Automated trading systems, open market data and software, plus design and events for nightlife culture.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0A0E17; color: #E5E7EB; overflow-x: hidden; line-height: 1.6;
-  }
-  a { text-decoration: none; color: inherit; }
-
-  /* Particle canvas */
-  #particle-canvas {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 0; pointer-events: none;
-  }
-
-  /* Nav */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 20px 60px; display: flex; justify-content: space-between; align-items: center;
-    background: rgba(10,14,23,0.7); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .nav-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
-  .nav-logo { display: flex; align-items: center; gap: 10px; }
-  .nav-icon { width: 26px; height: 26px; }
-  .nav-logo span { color: #00D4FF; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { color: #9CA3AF; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: #fff; }
-
-  /* Hero */
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center;
-    padding: 120px 40px 80px; position: relative; z-index: 1;
-  }
-  .hero-badge {
-    display: inline-block; padding: 6px 16px; margin-bottom: 24px;
-    border: 1px solid rgba(0,212,255,0.3); border-radius: 100px;
-    font-size: 12px; font-weight: 600; color: #00D4FF;
-    letter-spacing: 1px; text-transform: uppercase; background: rgba(0,212,255,0.05);
-  }
-  .hero h1 { font-size: 56px; font-weight: 800; color: #fff; letter-spacing: -1.5px; line-height: 1.1; max-width: 800px; margin-bottom: 24px; min-height: 120px; }
-  .hero h1 .accent { color: #00D4FF; }
-  .hero h1 .accent2 { color: #A855F7; }
-  .hero h1 .cursor { display: inline-block; width: 3px; height: 56px; background: #00D4FF; margin-left: 4px; animation: blink 1s infinite; vertical-align: text-bottom; }
-  .hero p { font-size: 20px; color: #9CA3AF; max-width: 600px; margin-bottom: 40px; }
-  .hero-logo { width: min(680px, 86vw); height: auto; margin-bottom: 32px; cursor: pointer; }
-
-  /* Service cards */
-  .section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-  .section-header { text-align: center; margin-bottom: 60px; }
-  .section-header h2 { font-size: 40px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 16px; }
-  .section-header p { font-size: 18px; color: #9CA3AF; max-width: 600px; margin: 0 auto; }
-
-  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
-  .service-card {
-    background: rgba(17,24,39,0.8); backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.06); border-radius: 16px;
-    padding: 40px 32px; text-align: center; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-  }
-  .service-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.3); box-shadow: 0 20px 40px rgba(0,212,255,0.1); }
-  .service-card.purple:hover { border-color: rgba(168,85,247,0.3); box-shadow: 0 20px 40px rgba(168,85,247,0.1); }
-  .service-card.pink:hover { border-color: rgba(236,72,153,0.3); box-shadow: 0 20px 40px rgba(236,72,153,0.1); }
-  .service-icon { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-  .service-icon.blue { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
-  .service-icon.purple { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2); }
-  .service-icon.pink { background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.2); }
-  .service-card h3 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 12px; }
-  .service-card p { font-size: 14px; color: #9CA3AF; margin-bottom: 20px; }
-  .service-link { font-size: 14px; font-weight: 600; color: #00D4FF; }
-  .service-card.purple .service-link { color: #A855F7; }
-  .service-card.pink .service-link { color: #EC4899; }
-
-  /* Footer */
-  .footer { padding: 40px 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); background: rgba(8,11,18,0.9); position: relative; z-index: 1; }
-  .footer p { font-size: 14px; color: #6B7280; }
-  .footer p span { color: #00D4FF; font-weight: 600; }
-
-  /* Scroll reveal */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-  .fade-up { animation: fadeUp 0.8s ease-out forwards; }
-  .delay-1 { animation-delay: 0.1s; opacity: 0; }
-  .delay-2 { animation-delay: 0.2s; opacity: 0; }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .nav { padding: 16px 24px; }
-    .nav-links { display: flex; gap: 16px; }
-    .nav-links a { font-size: 12px; }
-    .hero h1 { font-size: 32px; min-height: 80px; }
-    .hero h1 .cursor { height: 32px; }
-    .hero p { font-size: 16px; }
-    .section { padding: 60px 24px; }
-    .section-header h2 { font-size: 28px; }
-    .services { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
 </head>
 <body>
 
-<canvas id="particle-canvas"></canvas>
-
 <nav class="nav">
-  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="" class="nav-icon">Pro<span>Cripiq</span></a>
+  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="">PROCRIPIQ</a>
   <div class="nav-links">
-    <a href="index.html" class="active">Home</a>
     <a href="trading.html">Trading</a>
     <a href="data.html">Data</a>
     <a href="software.html">Software</a>
     <a href="design.html">Design</a>
     <a href="events.html">Events</a>
   </div>
+  <a class="nav-cta" href="trading.html">Live fleet &rarr;</a>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <a href="index.html" class="active">Home</a>
+  <a href="trading.html">Trading</a>
+  <a href="data.html">Data</a>
+  <a href="software.html">Software</a>
+  <a href="design.html">Design</a>
+  <a href="events.html">Events</a>
+  <div class="mm-foot">ProCripiq &middot; procripiq@proton.me</div>
+</div>
 
-<section class="hero">
-  <img src="hero-logo.svg" alt="PROCRIPITQ" class="hero-logo fade-up" id="heroLogo" title="Click to replay">
-  <div class="hero-badge fade-up">Trading &middot; Design &middot; Events</div>
-  <h1 class="fade-up delay-1" id="typewriter"></h1>
-  <p class="fade-up delay-2">
-    ProCripiq is a multi-disciplinary studio — combining quantitative
-    finance, graphic design, and live event production.
-  </p>
+<header class="hero">
+  <div class="hero-canvas" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <span class="mono-tag">Trading &middot; Data &middot; Software &middot; Design &middot; Events</span>
+    <h1>Turning market <span class="accent">noise</span> into signal.</h1>
+    <p class="sub">ProCripiq is a multi-disciplinary studio — automated trading systems, open market data and software, plus design and events for nightlife culture.</p>
+    <div class="hero-pills">
+      <a class="pill solid" href="trading.html">Live fleet &rarr;</a>
+      <a class="pill" href="mailto:procripiq@proton.me">Get in touch &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-links">
+    <ul>
+      <li><a href="trading.html" id="hero-fleet-stat"><span class="arr">&rarr;</span><span>Live fleet telemetry</span></a></li>
+      <li><a href="software.html"><span class="arr">&rarr;</span><span>whalewatch v1.1 — free &amp; open source</span></a></li>
+      <li><a href="data.html"><span class="arr">&rarr;</span><span>Open dataset &middot; 87.8M rows</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 / TRADING -->
+<section class="chapter" aria-label="Trading">
+  <h2 class="chapter-word" data-drift="left">TRAD<span class="outline">ING</span></h2>
+  <img class="chapter-obj right" data-float src="assets/img/obj-trading.webp" alt="" loading="lazy">
+  <span class="chapter-script" style="right:24vw;top:26%">live</span>
+  <img class="mascot" src="icon.svg" alt="" style="left:13vw">
+  <div class="chapter-meta">
+    <div class="chapter-left">
+      <div class="num">01 /</div>
+      <div class="cap">Automated trading</div>
+      <div class="chapter-tags"><span>Hyperliquid</span><span>15 bots</span><span>24/7</span></div>
+    </div>
+    <div class="chapter-right">
+      <p>A proprietary spread-trading engine executing cross-account arbitrage across crypto, stocks, commodities, FX, indices, bonds, pre-IPO and prediction markets — running 24/7 with public live telemetry.</p>
+      <a class="pill" href="trading.html">View &rarr;</a>
+    </div>
+  </div>
 </section>
 
-<section class="section reveal">
-  <div class="section-header">
-    <h2>What We Do</h2>
-    <p>Four distinct services, one team.</p>
+<!-- 02 / DATA -->
+<section class="chapter" aria-label="Data">
+  <h2 class="chapter-word" data-drift="right"><span class="outline">D</span>ATA</h2>
+  <img class="chapter-obj left" data-float src="assets/img/obj-data.webp" alt="" loading="lazy">
+  <span class="chapter-script" style="left:34vw;top:20%">free</span>
+  <div class="chapter-meta">
+    <div class="chapter-left">
+      <div class="num">02 /</div>
+      <div class="cap">Open market data</div>
+      <div class="chapter-tags"><span>87.8M rows</span><span>8 exchanges</span><span>Parquet</span></div>
+    </div>
+    <div class="chapter-right">
+      <p>Self-collected Hyperliquid and multi-exchange market data: a year of 5-minute candles and funding for ~2,900 assets, plus trade prints and BBO snapshots — free to download, no account needed.</p>
+      <a class="pill" href="data.html">View &rarr;</a>
+    </div>
   </div>
-  <div class="services">
-    <a href="trading.html" class="service-card">
-      <div class="service-icon blue">&#128200;</div>
-      <h3>Automated Trading</h3>
-      <p>A proprietary spread-trading engine executing cross-account arbitrage across crypto, stocks, commodities, FX, indices, bonds, pre-IPO, and prediction markets — 24/7.</p>
-      <div class="service-link">Learn more &rarr;</div>
-    </a>
-    <a href="design.html" class="service-card purple">
-      <div class="service-icon purple">&#127912;</div>
-      <h3>Design Studio</h3>
-      <p>Poster design, branding, and visual identity for club nights, events, and nightlife culture.</p>
-      <div class="service-link">View work &rarr;</div>
-    </a>
-    <a href="events.html" class="service-card pink">
-      <div class="service-icon pink">&#127907;</div>
-      <h3>Events</h3>
+</section>
+
+<!-- 03 / SOFTWARE -->
+<section class="chapter" aria-label="Software">
+  <h2 class="chapter-word" data-drift="left">SOFT<span class="outline">WARE</span></h2>
+  <img class="chapter-obj right" data-float src="assets/img/obj-software.webp" alt="" loading="lazy">
+  <span class="chapter-script" style="right:30vw;top:24%">open source</span>
+  <div class="chapter-meta">
+    <div class="chapter-left">
+      <div class="num">03 /</div>
+      <div class="cap">Open-source software</div>
+      <div class="chapter-tags"><span>whalewatch</span><span>MIT</span><span>Read-only</span></div>
+    </div>
+    <div class="chapter-right">
+      <p>Tools built for our own trading operations, shared with you — like whalewatch, a Hyperliquid terminal in a single file: whale tracking, buyback ledger, charts for 930+ markets. No keys, no telemetry.</p>
+      <a class="pill" href="software.html">View &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 / DESIGN -->
+<section class="chapter" aria-label="Design">
+  <h2 class="chapter-word" data-drift="right"><span class="outline">DE</span>SIGN</h2>
+  <img class="chapter-obj left" data-float src="assets/img/obj-design.webp" alt="" loading="lazy">
+  <span class="chapter-script" style="left:30vw;top:22%">soon</span>
+  <img class="mascot" src="icon.svg" alt="" style="right:10vw">
+  <div class="chapter-meta">
+    <div class="chapter-left">
+      <div class="num">04 /</div>
+      <div class="cap">Design studio</div>
+      <div class="chapter-tags"><span>Posters</span><span>Identity</span><span>Nightlife</span></div>
+    </div>
+    <div class="chapter-right">
+      <p>Poster design, branding and visual identity for club nights, events and nightlife culture. Portfolio in progress — commissions open.</p>
+      <a class="pill" href="design.html">View &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 / EVENTS -->
+<section class="chapter" aria-label="Events">
+  <h2 class="chapter-word" data-drift="left">EV<span class="outline">ENTS</span></h2>
+  <img class="chapter-obj right" data-float src="assets/img/obj-events.webp" alt="" loading="lazy">
+  <span class="chapter-script" style="right:26vw;top:24%">soon</span>
+  <div class="chapter-meta">
+    <div class="chapter-left">
+      <div class="num">05 /</div>
+      <div class="cap">Events</div>
+      <div class="chapter-tags"><span>GenPop</span><span>K-pop</span><span>Club night</span></div>
+    </div>
+    <div class="chapter-right">
       <p>Live event production including GenPop — our K-pop club night series. Music, culture, community.</p>
-      <div class="service-link">See events &rarr;</div>
-    </a>
+      <a class="pill" href="events.html">View &rarr;</a>
+    </div>
   </div>
 </section>
+
+<!-- manifesto -->
+<section class="manifesto">
+  <p data-accent-words="data,tools,dancefloor">We build the systems we trade with, publish the data we collect, open-source the tools we use — and still make time for the dancefloor.</p>
+</section>
+
+</main>
 
 <footer class="footer">
-  <p>Built by <span>ProCripiq</span> &middot; Trading &middot; Design &middot; Events</p>
-  <p>For enquiries: <a href="mailto:procripiq@proton.me" style="color: #6B7280; text-decoration: none;">procripiq@proton.me</a></p>
+  <div class="footer-inner">
+    <a class="footer-giant" href="mailto:procripiq@proton.me">Let&rsquo;s talk.</a>
+    <img src="hero-logo.svg" class="hero-logo" alt="ProCripiq" title="Click to replay">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="trading.html">Trading</a>
+        <a href="data.html">Data</a>
+        <a href="software.html">Software</a>
+        <a href="design.html">Design</a>
+        <a href="events.html">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:procripiq@proton.me">procripiq@proton.me</a>
+        <a href="https://github.com/procripiq">github.com/procripiq</a>
+      </div>
+    </div>
+    <div class="footer-small">
+      <span>&copy; ProCripiq</span>
+      <span>Trading &middot; Data &middot; Software &middot; Design &middot; Events</span>
+    </div>
+  </div>
 </footer>
 
+<script src="assets/js/site.js?v=1" defer></script>
+<script type="module" src="assets/js/hero3d.js?v=1"></script>
 <script>
-// -------------------------------------------------------------------------
-// Hero logo replay: SMIL plays once; restart it by re-setting the img src.
-// Replays on click and when the hero scrolls back into view.
-// -------------------------------------------------------------------------
-(function() {
-  const logo = document.getElementById('heroLogo');
-  if (!logo) return;
-  let cooling = false;
-  function replay() {
-    if (cooling) return;
-    cooling = true;
-    const src = logo.getAttribute('src').split('?')[0];
-    logo.setAttribute('src', src + '?r=' + Date.now());
-    setTimeout(function() { cooling = false; }, 6000);
-  }
-  logo.addEventListener('click', replay);
-  let wasVisible = true;
-  new IntersectionObserver(function(entries) {
-    const vis = entries[0].isIntersecting;
-    if (vis && !wasVisible) replay();
-    wasVisible = vis;
-  }, { threshold: 0.6 }).observe(logo);
-})();
-
-// =========================================================================
-// Particle Network Background
-// =========================================================================
-(function() {
-  const canvas = document.getElementById('particle-canvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let mouse = { x: null, y: null };
-  const PARTICLE_COUNT = 80;
-  const CONNECTION_DIST = 140;
-  const MOUSE_DIST = 200;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  window.addEventListener('mousemove', function(e) {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-  window.addEventListener('mouseout', function() {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.vx = (Math.random() - 0.5) * 0.5;
-      this.vy = (Math.random() - 0.5) * 0.5;
-      this.size = Math.random() * 2 + 1;
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-      // Mouse interaction — particles drift toward cursor
-      if (mouse.x !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MOUSE_DIST) {
-          const force = (MOUSE_DIST - dist) / MOUSE_DIST;
-          this.x += dx / dist * force * 0.8;
-          this.y += dy / dist * force * 0.8;
-        }
-      }
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0, 212, 255, 0.6)';
-      ctx.fill();
-    }
-  }
-
-  function init() {
-    particles = [];
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(new Particle());
-    }
-  }
-
-  function connect() {
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < CONNECTION_DIST) {
-          const opacity = (1 - dist / CONNECTION_DIST) * 0.3;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = 'rgba(0, 212, 255, ' + opacity + ')';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-      // Connect to mouse
-      if (mouse.x !== null) {
-        const dx = particles[i].x - mouse.x;
-        const dy = particles[i].y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MOUSE_DIST) {
-          const opacity = (1 - dist / MOUSE_DIST) * 0.5;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(0, 212, 255, ' + opacity + ')';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => { p.update(); p.draw(); });
-    connect();
-    requestAnimationFrame(animate);
-  }
-
-  init();
-  animate();
-})();
-
-// =========================================================================
-// Typewriter Headline
-// =========================================================================
-(function() {
-  const el = document.getElementById('typewriter');
-  const phrases = [
-    { html: 'We build <span class="accent">automated trading systems</span>, <span class="accent2">design</span> for nightlife, and run <span class="accent2">events</span>.' },
+// Live fleet stat in the hero link row — same sources + freshest-wins as trading.html
+(function () {
+  var el = document.getElementById('hero-fleet-stat');
+  if (!el) return;
+  var FLEET_URLS = [
+    'https://cdn.jsdelivr.net/gh/procripiq/procripiq.github.io@live-data/fleet.json',
+    'https://raw.githubusercontent.com/procripiq/procripiq.github.io/live-data/fleet.json'
   ];
-
-  // Type out the headline character by character
-  // We need to handle HTML tags — type the visible text but keep tags intact
-  const fullHtml = phrases[0].html;
-  const visibleChars = fullHtml.replace(/<[^>]+>/g, '');
-  const tagPositions = [];
-  let searchIdx = 0;
-  // Build a map of tag positions in the visible text
-  let stripped = '';
-  let i = 0;
-  while (i < fullHtml.length) {
-    if (fullHtml[i] === '<') {
-      const end = fullHtml.indexOf('>', i);
-      tagPositions.push({ tag: fullHtml.slice(i, end + 1), pos: stripped.length });
-      i = end + 1;
-    } else {
-      stripped += fullHtml[i];
-      i++;
-    }
+  function freshness(j) {
+    if (j && j.generated_at_utc) { var t = Date.parse(j.generated_at_utc); return isNaN(t) ? 0 : t; }
+    return 0;
   }
-
-  let charIdx = 0;
-  function type() {
-    if (charIdx <= visibleChars.length) {
-      // Build the HTML up to charIdx visible characters, inserting tags at the right positions
-      let html = '';
-      let visibleCount = 0;
-      let tagIdx = 0;
-      let srcIdx = 0;
-      while (srcIdx < fullHtml.length && visibleCount < charIdx) {
-        if (fullHtml[srcIdx] === '<') {
-          const end = fullHtml.indexOf('>', srcIdx);
-          html += fullHtml.slice(srcIdx, end + 1);
-          srcIdx = end + 1;
-        } else {
-          html += fullHtml[srcIdx];
-          visibleCount++;
-          srcIdx++;
-        }
-      }
-      // Add any tags that should appear at this position
-      while (tagIdx < tagPositions.length && tagPositions[tagIdx].pos <= charIdx) {
-        // Already included above
-        tagIdx++;
-      }
-      // Add cursor
-      html += '<span class="cursor"></span>';
-      el.innerHTML = html;
-      charIdx++;
-      setTimeout(type, 35);
-    } else {
-      // Done typing — cursor keeps blinking via CSS
-      el.innerHTML = fullHtml + '<span class="cursor"></span>';
-    }
-  }
-  setTimeout(type, 600);
-})();
-
-// =========================================================================
-// Scroll Reveal
-// =========================================================================
-(function() {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  var attempts = FLEET_URLS.map(function (url) {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    return fetch(url + '?cb=' + Date.now(), ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) {
+        if (t) clearTimeout(t);
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .catch(function () { return null; });
+  });
+  Promise.all(attempts).then(function (res) {
+    res = res.filter(function (x) { return x !== null; });
+    if (!res.length) return;
+    res.sort(function (a, b) { return freshness(b) - freshness(a); });
+    var d = res[0], f = d.fleet || {};
+    var pnl = f.pnl_24h_pct_mean;
+    var pnlTxt = (pnl === null || pnl === undefined || isNaN(pnl)) ? '' :
+      ' &middot; 24h ' + (pnl >= 0 ? '+' : '') + Number(pnl).toFixed(2) + '%';
+    el.innerHTML = '<span class="arr">&rarr;</span><span>Fleet: ' +
+      (f.bots_live != null ? f.bots_live : '–') + '/' +
+      (f.bots_total != null ? f.bots_total : '–') + ' bots live' + pnlTxt + '</span>';
+  });
 })();
 </script>
 

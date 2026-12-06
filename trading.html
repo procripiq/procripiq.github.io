@@ -3,175 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCripiqBot — Live Fleet Telemetry</title>
+<title>ProCripiq — Trading: Live Fleet Telemetry</title>
+<meta name="description" content="Autonomous multi-account trading fleet on Hyperliquid — live telemetry, trade tape and fleet equity (delayed ~5–10 min).">
+<meta property="og:title" content="ProCripiqBot — Live Fleet Telemetry">
+<meta property="og:description" content="Autonomous multi-account trading fleet on Hyperliquid — live telemetry (delayed ~5–10 min).">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0A0E17; color: #E5E7EB; overflow-x: hidden; line-height: 1.6;
-  }
-  a { text-decoration: none; color: inherit; }
+  .pg-hero .script { right: 22vw; top: 30%; }
+  .feed-status { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  .feed-status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pos); margin-right: 9px; animation: softblink 2.4s infinite; }
+  .feed-status.err { color: var(--neg); }
+  .feed-status.err .dot { background: var(--neg); }
+  .feed-status.stale { color: var(--amber); }
+  .feed-status.stale .dot { background: var(--amber); }
+  @keyframes softblink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
 
-  /* Nav */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 20px 60px; display: flex; justify-content: space-between; align-items: center;
-    background: rgba(10,14,23,0.7); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .nav-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
-  .nav-logo { display: flex; align-items: center; gap: 10px; }
-  .nav-icon { width: 26px; height: 26px; }
-  .nav-logo span { color: #00D4FF; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { color: #9CA3AF; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  /* Stats strip — Wintermute tickers */
+  .stats-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+  .stat-card { padding: 26px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat-card .num { font-family: var(--mono); font-size: 30px; font-weight: 500; color: var(--text); letter-spacing: -.02em; }
+  .stat-card .num.pos { color: var(--pos); }
+  .stat-card .num.neg { color: var(--neg); }
+  .stat-card .label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; margin-top: 8px; }
+  .stat-card .sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; min-height: 14px; letter-spacing: .04em; }
 
-  /* Hero */
-  .hero {
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center;
-    padding: 150px 40px 60px; position: relative;
-    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 60%), #0A0E17;
-  }
-  .hero-badge {
-    display: inline-block; padding: 6px 16px; margin-bottom: 24px;
-    border: 1px solid rgba(245,158,11,0.35); border-radius: 100px;
-    font-size: 12px; font-weight: 600; color: #F59E0B;
-    letter-spacing: 1px; text-transform: uppercase; background: rgba(245,158,11,0.06);
-  }
-  .hero h1 { font-size: 52px; font-weight: 800; color: #fff; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px; }
-  .hero h1 .accent { color: #00D4FF; }
-  .hero p { font-size: 19px; color: #9CA3AF; max-width: 640px; }
-  .feed-status { margin-top: 22px; font-size: 13px; color: #6B7280; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
-  .feed-status.err { color: #F87171; }
-  .feed-status.stale { color: #FBBF24; }
-  .feed-status.stale .dot { background: #FBBF24; }
-  .feed-status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10B981; margin-right: 8px; animation: softblink 2.4s infinite; }
-  .feed-status.err .dot { background: #F87171; }
-  @keyframes softblink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-  .section { padding: 70px 60px; max-width: 1200px; margin: 0 auto; }
-  .section-header { text-align: center; margin-bottom: 44px; }
-  .section-header h2 { font-size: 32px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 10px; }
-  .section-header p { font-size: 15px; color: #9CA3AF; }
-
-  /* Stats strip */
-  .stats-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-  .stat-card {
-    background: rgba(17,24,39,0.8); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 14px; padding: 22px 20px; text-align: center;
-  }
-  .stat-card .num { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
-  .stat-card .num.pos { color: #10B981; }
-  .stat-card .num.neg { color: #F87171; }
-  .stat-card .label { font-size: 11px; color: #6B7280; text-transform: uppercase; letter-spacing: 1.2px; margin-top: 6px; }
-  .stat-card .sub { font-size: 11px; color: #6B7280; margin-top: 3px; min-height: 13px; }
   .tile { cursor: pointer; }
   .chart-wrap { cursor: zoom-in; }
-  .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); padding: 16px; }
+  .modal { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); padding: 16px; }
   .modal.open { display: flex; align-items: center; justify-content: center; }
-  .modal-card { background: #0d1117; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px; width: 100%; max-width: 420px; max-height: 80vh; overflow-y: auto; }
-  .modal-card.wide { max-width: 900px; }
-  .modal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-  .modal-head h3 { margin: 0; font-size: 18px; color: #fff; }
-  .modal-close { background: none; border: none; color: #6B7280; font-size: 22px; cursor: pointer; padding: 0 4px; line-height: 1; }
-  .modal-close:hover { color: #fff; }
-  .modal-sub { font-size: 12px; color: #6B7280; margin-bottom: 12px; }
-  .trade-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
-  .trade-row .ts { color: #6B7280; width: 52px; }
-  .trade-row .sd { color: #D1D5DB; flex: 1; }
-  .trade-row .pc.pos { color: #10B981; }
-  .trade-row .pc.neg { color: #F87171; }
-  .trade-empty { color: #6B7280; font-size: 13px; padding: 12px 0; }
+  .modal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 22px; width: 100%; max-width: 440px; max-height: 80vh; overflow-y: auto; }
+  .modal-card.wide { max-width: 940px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .modal-head h3 { margin: 0; font-size: 16px; color: var(--text); font-family: var(--mono); letter-spacing: .08em; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; padding: 0 4px; line-height: 1; }
+  .modal-close:hover { color: var(--text); }
+  .modal-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .trade-row .ts { color: var(--muted); width: 56px; }
+  .trade-row .sd { color: var(--text); flex: 1; }
+  .trade-row .pc.pos { color: var(--pos); }
+  .trade-row .pc.neg { color: var(--neg); }
+  .trade-empty { color: var(--muted); font-size: 13px; padding: 14px 0; font-family: var(--mono); }
   @media (max-width: 640px) {
     .modal { padding: 0; align-items: flex-end; }
-    .modal-card { max-width: none; border-radius: 14px 14px 0 0; max-height: 75vh; }
+    .modal-card { max-width: none; border-radius: 4px 4px 0 0; max-height: 75vh; }
   }
 
-  /* Fleet grid */
-  .fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .node-col { background: rgba(17,24,39,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 20px; }
-  .node-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding: 0 4px; }
-  .node-head h3 { font-size: 14px; font-weight: 700; color: #00D4FF; text-transform: uppercase; letter-spacing: 1.5px; }
-  .node-head .sub { font-size: 12px; color: #6B7280; }
+  /* Fleet grid — sharp tiles, thin lines */
+  .fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .node-col { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
+  .node-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding: 0 2px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .node-head h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .16em; }
+  .node-head .sub { font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .tile {
-    background: rgba(17,24,39,0.9); border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
-    transition: border-color 0.3s, opacity 0.3s;
+    background: rgba(255,255,255,.02); border: 1px solid var(--line);
+    border-radius: 3px; padding: 13px 15px; margin-bottom: 10px;
+    transition: border-color .3s, opacity .3s;
   }
   .tile:last-child { margin-bottom: 0; }
-  .tile.stale { opacity: 0.45; }
-  .tile.hot { animation: tilepulse 1.8s ease-out 2; border-color: rgba(0,212,255,0.45); }
+  .tile.stale { opacity: .45; }
+  .tile.hot { animation: tilepulse 1.8s ease-out 2; border-color: rgba(200,255,46,.5); }
   @keyframes tilepulse {
-    0% { box-shadow: 0 0 0 0 rgba(0,212,255,0.35); }
-    70% { box-shadow: 0 0 0 10px rgba(0,212,255,0); }
-    100% { box-shadow: 0 0 0 0 rgba(0,212,255,0); }
+    0% { box-shadow: 0 0 0 0 rgba(200,255,46,.3); }
+    70% { box-shadow: 0 0 0 10px rgba(200,255,46,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,255,46,0); }
   }
-  .tile-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .tile-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
   .sdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .sdot.live { background: #10B981; box-shadow: 0 0 6px rgba(16,185,129,0.6); }
-  .sdot.stale { background: #6B7280; }
-  .sdot.paused { background: #F59E0B; box-shadow: 0 0 6px rgba(245,158,11,0.6); }
-  .tile-id { font-size: 14px; font-weight: 700; color: #fff; font-family: 'SFMono-Regular', Consolas, monospace; }
-  .tile-eq { margin-left: auto; font-size: 14px; font-weight: 700; font-family: 'SFMono-Regular', Consolas, monospace; }
-  .tile-eq.pos { color: #10B981; }
-  .tile-eq.neg { color: #F87171; }
-  .tile-status { font-size: 12.5px; color: #9CA3AF; font-family: 'SFMono-Regular', Consolas, monospace; }
-  .tile-status .long { color: #10B981; font-weight: 600; }
-  .tile-status .short { color: #F87171; font-weight: 600; }
-  .tile-status .stale-tag { color: #F59E0B; font-weight: 600; }
+  .sdot.live { background: var(--pos); box-shadow: 0 0 6px rgba(200,255,46,.6); }
+  .sdot.stale { background: var(--muted); }
+  .sdot.paused { background: var(--amber); box-shadow: 0 0 6px rgba(255,176,32,.6); }
+  .tile-id { font-size: 14px; font-weight: 500; color: var(--text); font-family: var(--mono); }
+  .tile-eq { margin-left: auto; font-size: 14px; font-weight: 500; font-family: var(--mono); }
+  .tile-eq.pos { color: var(--pos); }
+  .tile-eq.neg { color: var(--neg); }
+  .tile-status { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .tile-status .long { color: var(--pos); font-weight: 500; }
+  .tile-status .short { color: var(--neg); font-weight: 500; }
+  .tile-status .stale-tag { color: var(--amber); font-weight: 500; }
 
-  /* Tape */
+  /* Tape — terminal */
   .tape-box {
-    background: rgba(17,24,39,0.8); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px; padding: 8px 0; max-height: 380px; overflow-y: auto;
+    background: #0A0D0C; border: 1px solid var(--line); border-radius: 4px;
+    padding: 6px 0; max-height: 380px; overflow-y: auto;
   }
   .tape-row {
     display: flex; gap: 14px; padding: 8px 22px;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 13px;
-    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-family: var(--mono); font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.03);
   }
   .tape-row:last-child { border-bottom: none; }
-  .tape-row .tt { color: #6B7280; flex-shrink: 0; }
-  .tape-row .tb { color: #00D4FF; flex-shrink: 0; width: 62px; }
-  .tape-row .tx { color: #D1D5DB; }
-  .tape-empty { padding: 30px; text-align: center; color: #6B7280; font-size: 13px; font-family: monospace; }
+  .tape-row .tt { color: var(--muted); flex-shrink: 0; }
+  .tape-row .tb { color: var(--accent); flex-shrink: 0; width: 62px; }
+  .tape-row .tx { color: var(--text); }
+  .tape-empty { padding: 30px; text-align: center; color: var(--muted); font-size: 13px; font-family: var(--mono); }
   .tape-box::-webkit-scrollbar { width: 8px; }
-  .tape-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+  .tape-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 4px; }
 
-  /* Chart */
-  .chart-wrap {
-    background: rgba(17,24,39,0.8); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px; padding: 28px;
-  }
-  .chart-empty { text-align: center; padding: 60px 20px; color: #6B7280; font-size: 14px; }
-  svg text { font-family: 'SFMono-Regular', Consolas, monospace; }
+  /* Chart — framed panel */
+  .chart-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 28px; }
+  .chart-empty { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; font-family: var(--mono); }
+  .chart-wrap svg text { font-family: var(--mono); }
 
   /* How it works */
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .how-card {
-    background: rgba(17,24,39,0.8); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 16px; padding: 32px 28px; transition: transform 0.25s, border-color 0.25s;
-  }
-  .how-card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.25); }
-  .how-card h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
-  .how-card h3 .step { color: #00D4FF; margin-right: 8px; }
-  .how-card p { font-size: 14px; color: #9CA3AF; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .how-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 30px 26px; transition: border-color .25s; }
+  .how-card:hover { border-color: rgba(200,255,46,.3); }
+  .how-card h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .how-card h3 .step { font-family: var(--mono); color: var(--accent); margin-right: 10px; font-size: 13px; }
+  .how-card p { font-size: 14px; color: var(--muted); }
 
-  .contact-btn { display: inline-block; margin-top: 18px; padding: 14px 42px;
-    border: 1px solid rgba(0,212,255,0.35); border-radius: 10px;
-    font-size: 17px; font-weight: 600; color: #00D4FF; text-decoration: none;
-    letter-spacing: 0.5px; transition: background 0.25s, border-color 0.25s; }
-  .contact-btn:hover { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.7); }
-
-  /* Footer */
-  .footer { padding: 44px 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); background: rgba(8,11,18,0.9); }
-  .footer .disclaimer { font-size: 13px; color: #6B7280; max-width: 680px; margin: 0 auto 16px; }
-  .footer p { font-size: 14px; color: #6B7280; }
-  .footer p span { color: #00D4FF; font-weight: 600; }
+  .contact-btn { display: inline-block; margin-top: 20px; padding: 14px 42px;
+    border: 1px solid rgba(200,255,46,.4); border-radius: 999px;
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    letter-spacing: .1em; transition: background .25s, border-color .25s; }
+  .contact-btn:hover { background: rgba(200,255,46,.08); border-color: var(--accent); }
 
   @media (max-width: 980px) {
     .stats-strip { grid-template-columns: repeat(3, 1fr); }
@@ -179,13 +127,6 @@
     .how { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .nav { padding: 16px 24px; }
-    .nav-links { display: flex; gap: 16px; }
-    .nav-links a { font-size: 12px; }
-    .hero { padding: 120px 24px 40px; }
-    .hero h1 { font-size: 34px; }
-    .hero p { font-size: 16px; }
-    .section { padding: 44px 20px; }
     .stats-strip { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
@@ -193,25 +134,40 @@
 <body>
 
 <nav class="nav">
-  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="" class="nav-icon">Pro<span>Cripiq</span></a>
+  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="">PROCRIPIQ</a>
   <div class="nav-links">
-    <a href="index.html">Home</a>
     <a href="trading.html" class="active">Trading</a>
     <a href="data.html">Data</a>
     <a href="software.html">Software</a>
     <a href="design.html">Design</a>
     <a href="events.html">Events</a>
   </div>
+  <a class="nav-cta" href="trading.html">Live fleet &rarr;</a>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="trading.html" class="active">Trading</a>
+  <a href="data.html">Data</a>
+  <a href="software.html">Software</a>
+  <a href="design.html">Design</a>
+  <a href="events.html">Events</a>
+  <div class="mm-foot">ProCripiq &middot; procripiq@proton.me</div>
+</div>
 
-<section class="hero">
-  <div class="hero-badge">Delayed Feed</div>
-  <h1>ProCripiq<span class="accent">Bot</span></h1>
-  <p>Autonomous multi-account trading fleet on Hyperliquid — live telemetry (delayed ~5–10 min).</p>
-  <div class="feed-status" id="feed-status"><span class="dot"></span>connecting…</div>
-</section>
+<header class="pg-hero">
+  <h1 class="giant">TRAD<span style="color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)">ING</span></h1>
+  <span class="script">live</span>
+  <img class="obj" src="assets/img/obj-trading.webp" alt="" loading="lazy">
+  <div class="intro">
+    <span class="mono-tag">ProCripiqBot &middot; Delayed feed</span>
+    <p>Autonomous multi-account trading fleet on Hyperliquid — live telemetry (delayed ~5–10 min).</p>
+    <div class="feed-status" id="feed-status"><span class="dot"></span>connecting…</div>
+  </div>
+</header>
 
-<section class="section" style="padding-top: 20px;">
+<main>
+<section class="section" style="padding-top:60px">
   <div class="stats-strip" id="stats-strip">
     <div class="stat-card"><div class="num" id="st-bots">–</div><div class="label">Bots Live</div></div>
     <div class="stat-card"><div class="num" id="st-pos">–</div><div class="label">Positions Open</div></div>
@@ -229,16 +185,16 @@
   </div>
 </section>
 
-<section class="section" style="padding-top: 0;">
-  <div class="section-header">
+<section class="section" style="padding-top:0">
+  <div class="section-head">
     <h2>Fleet</h2>
     <p>Fifteen instances across three nodes.</p>
   </div>
   <div class="fleet" id="fleet-grid"></div>
 </section>
 
-<section class="section" style="padding-top: 0;">
-  <div class="section-header">
+<section class="section" style="padding-top:0">
+  <div class="section-head">
     <h2>Trade Tape</h2>
     <p>Most recent opens and closes across the fleet.</p>
   </div>
@@ -247,20 +203,21 @@
   </div>
 </section>
 
-<section class="section" style="padding-top: 0;">
-  <div class="section-header">
+<section class="section" style="padding-top:0">
+  <div class="section-head">
     <h2>Fleet Equity</h2>
-    <p>Mean equity change vs. first-seen baseline, adjusted for deposits/withdrawals — sampled every 5 minutes (7-day window).</p>
+    <p>Mean equity change vs. first-seen baseline, adjusted for deposits/withdrawals — 7-day window.</p>
   </div>
   <div class="chart-wrap" id="chart-wrap">
     <div class="chart-empty">loading…</div>
   </div>
 </section>
 
-<section class="section" style="padding-top: 0; text-align: center;">
-  <h2>Enquiries</h2>
+<section class="section" style="padding-top:0;text-align:center">
+  <h2 class="mono" style="font-size:14px">Enquiries</h2>
   <a href="mailto:procripiq@proton.me" class="contact-btn">procripiq@proton.me</a>
 </section>
+</main>
 
 <div class="modal" id="modal">
   <div class="modal-card" id="modal-card">
@@ -270,11 +227,33 @@
 </div>
 
 <footer class="footer">
-  <p class="disclaimer">Public telemetry is sanitized and delayed. Historical performance ≠ future results. Not investment advice.</p>
-  <p>Built by <span>ProCripiq</span> &middot; Trading &middot; Design &middot; Events</p>
-  <p>For enquiries: <a href="mailto:procripiq@proton.me" style="color: #6B7280; text-decoration: none;">procripiq@proton.me</a></p>
+  <div class="footer-inner">
+    <a class="footer-giant" href="mailto:procripiq@proton.me">Let&rsquo;s talk.</a>
+    <img src="hero-logo.svg" class="hero-logo" alt="ProCripiq" title="Click to replay">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="trading.html">Trading</a>
+        <a href="data.html">Data</a>
+        <a href="software.html">Software</a>
+        <a href="design.html">Design</a>
+        <a href="events.html">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:procripiq@proton.me">procripiq@proton.me</a>
+        <a href="https://github.com/procripiq">github.com/procripiq</a>
+      </div>
+    </div>
+    <p class="disclaimer">Public telemetry is sanitized and delayed. Historical performance &ne; future results. Not investment advice.</p>
+    <div class="footer-small">
+      <span>&copy; ProCripiq</span>
+      <span>Trading &middot; Data &middot; Software &middot; Design &middot; Events</span>
+    </div>
+  </div>
 </footer>
 
+<script src="assets/js/site.js?v=1" defer></script>
 <script>
 (function() {
   // Both sources are fetched in parallel and the response with the
@@ -472,7 +451,7 @@
 
     var last = pts[pts.length - 1];
     var lastUp = last[1] >= 0;
-    var stroke = lastUp ? '#00D4FF' : '#F87171';
+    var stroke = lastUp ? '#C8FF2E' : '#FF5A5A';
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img">';
     svg += '<defs><linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1">' +
@@ -483,14 +462,14 @@
     var mid = (ymax + ymin) / 2;
     [ymin, mid, ymax].forEach(function(v) {
       svg += '<line x1="' + padL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(v).toFixed(1) + '" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" fill="#6B7280" font-size="11" text-anchor="end">' + v.toFixed(1) + '%</text>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" fill="#8A8F8C" font-size="11" text-anchor="end">' + v.toFixed(1) + '%</text>';
     });
     svg += '<line x1="' + padL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y0.toFixed(1) + '" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="4 4"/>';
 
     // x ticks: 5 evenly spaced
     for (var i = 0; i <= 4; i++) {
       var ms = x0 + (x1 - x0) * i / 4;
-      svg += '<text x="' + X(ms).toFixed(1) + '" y="' + (H - 10) + '" fill="#6B7280" font-size="11" text-anchor="middle">' + fmtX(ms) + '</text>';
+      svg += '<text x="' + X(ms).toFixed(1) + '" y="' + (H - 10) + '" fill="#8A8F8C" font-size="11" text-anchor="middle">' + fmtX(ms) + '</text>';
     }
 
     svg += '<path d="' + area + '" fill="url(#eqfill)"/>';

@@ -3,198 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCripiq — GenPop K-Pop Event</title>
+<title>ProCripiq — GenPop K-Pop Club Night</title>
+<meta name="description" content="GenPop — ProCripiq's K-pop club night series. Music, dancing, culture. Date, venue and tickets TBA — get notified.">
+<meta property="og:title" content="GenPop — K-Pop Club Night by ProCripiq">
+<meta property="og:description" content="The ultimate K-pop club experience. Date, venue and tickets TBA — get notified.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', -apple-system, sans-serif; background: #0A0E17; color: #E5E7EB; overflow-x: hidden; line-height: 1.6; }
-  a { text-decoration: none; color: inherit; }
+  .pg-hero { padding-bottom: 70px; }
+  .pg-hero .script { right: 20vw; top: 30%; }
+  .pg-hero .subtitle { font-family: var(--mono); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--cream); margin-top: 20px; position: relative; z-index: 3; }
+  .event-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); background: var(--surface); margin-top: 50px; position: relative; z-index: 3; }
+  .event-specs .spec { flex-direction: column; gap: 4px; border-bottom: none; border-right: 1px solid var(--line); padding: 18px 22px; }
+  .event-specs .spec:last-child { border-right: none; }
+  .event-specs .v { color: var(--amber); letter-spacing: .2em; }
+  .pg-hero .pill { margin-top: 44px; }
 
-  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,14,23,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .nav-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
-  .nav-logo { display: flex; align-items: center; gap: 10px; }
-  .nav-icon { width: 26px; height: 26px; }
-  .nav-logo span { color: #EC4899; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { color: #9CA3AF; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .expect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .expect-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 30px 26px; }
+  .expect-card .num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .14em; display: block; margin-bottom: 16px; }
+  .expect-card h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .expect-card p { font-size: 14px; color: var(--muted); }
 
-  /* Hero */
-  .hero {
-    min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 120px 40px 80px;
-    background: radial-gradient(ellipse at 50% 30%, rgba(236,72,153,0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 30% 70%, rgba(168,85,247,0.08) 0%, transparent 50%),
-                #0A0E17;
+  .poster-frame {
+    width: 100%; max-width: 420px; aspect-ratio: 3/4; margin: 0 auto;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--surface);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
   }
-  .hero-badge { display: inline-block; padding: 6px 16px; margin-bottom: 24px; border: 1px solid rgba(236,72,153,0.3); border-radius: 100px; font-size: 12px; font-weight: 600; color: #EC4899; letter-spacing: 1px; text-transform: uppercase; background: rgba(236,72,153,0.05); }
-  .hero h1 { font-size: 64px; font-weight: 800; color: #fff; letter-spacing: -2px; margin-bottom: 16px; }
-  .hero h1 .accent { color: #EC4899; }
-  .hero .subtitle { font-size: 24px; color: #A855F7; font-weight: 600; margin-bottom: 24px; }
-  .hero p { font-size: 18px; color: #9CA3AF; max-width: 500px; margin-bottom: 40px; }
-
-  /* Event details */
-  .event-info { display: flex; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; }
-  .info-item { text-align: center; }
-  .info-item .icon { font-size: 28px; margin-bottom: 8px; }
-  .info-item .label { font-size: 12px; color: #6B7280; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-  .info-item .value { font-size: 18px; font-weight: 600; color: #fff; }
-
-  /* CTA button */
-  .cta-btn {
-    display: inline-block; padding: 16px 40px; border-radius: 100px;
-    background: linear-gradient(135deg, #EC4899, #A855F7);
-    color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 0.5px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 8px 32px rgba(236,72,153,0.3);
+  .poster-frame::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 2px, transparent 2px 5px);
+    pointer-events: none;
   }
-  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(236,72,153,0.4); }
-
-  /* Section */
-  .section { padding: 100px 60px; max-width: 1000px; margin: 0 auto; }
-  .section-header { text-align: center; margin-bottom: 60px; }
-  .section-header h2 { font-size: 40px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 16px; }
-  .section-header p { font-size: 18px; color: #9CA3AF; max-width: 600px; margin: 0 auto; }
-
-  /* Lineup */
-  .lineup { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .lineup-card {
-    background: #111827; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px;
-    padding: 32px; display: flex; align-items: center; gap: 20px;
-    transition: transform 0.2s, border-color 0.2s;
+  .poster-frame::before {
+    content: ''; position: absolute; left: 0; right: 0; height: 60px; top: -60px;
+    background: linear-gradient(180deg, transparent, rgba(200,255,46,.05));
+    animation: scan 4.5s linear infinite;
   }
-  .lineup-card:hover { transform: translateY(-4px); border-color: rgba(236,72,153,0.2); }
-  .lineup-avatar {
-    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg, #EC4899, #A855F7);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 700; color: #fff;
-  }
-  .lineup-card h3 { font-size: 18px; font-weight: 600; color: #fff; }
-  .lineup-card p { font-size: 14px; color: #9CA3AF; }
+  @keyframes scan { to { top: 110%; } }
+  .poster-frame .w-top { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .poster-frame .w-mid { font-family: var(--display); font-size: 44px; text-transform: uppercase; color: rgba(236,234,228,.28); line-height: .95; }
+  .poster-frame .w-bot { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--amber); text-transform: uppercase; }
 
-  /* What to expect */
-  .expect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .expect-card { background: #111827; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 32px 24px; text-align: center; }
-  .expect-card .icon { font-size: 32px; margin-bottom: 16px; }
-  .expect-card h3 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
-  .expect-card p { font-size: 14px; color: #9CA3AF; }
-
-  /* Poster placeholder */
-  .poster-placeholder {
-    width: 100%; max-width: 400px; aspect-ratio: 3/4; margin: 0 auto 40px;
-    border-radius: 16px; border: 1px solid rgba(236,72,153,0.2);
-    background: linear-gradient(135deg, #1a1a2e, #2d1b4e, #4a1a4a);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #6B7280; text-align: center;
-  }
-  .poster-placeholder .icon { font-size: 64px; margin-bottom: 16px; }
-  .poster-placeholder p { font-size: 14px; }
-
-  .footer { padding: 40px 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); background: #080B12; }
-  .footer p { font-size: 14px; color: #6B7280; }
-  .footer p span { color: #EC4899; font-weight: 600; }
-
-  @media (max-width: 900px) {
-    .nav { padding: 16px 24px; } .nav-links { display: flex; gap: 16px; } .nav-links a { font-size: 12px; }
-    .hero h1 { font-size: 40px; } .hero p { font-size: 16px; }
-    .section { padding: 60px 24px; } .section-header h2 { font-size: 28px; }
-    .lineup { grid-template-columns: 1fr; }
+  @media (max-width: 820px) {
+    .event-specs { grid-template-columns: repeat(2, 1fr); }
+    .event-specs .spec { border-bottom: 1px solid var(--line); }
     .expect-grid { grid-template-columns: 1fr; }
-    .event-info { gap: 24px; }
   }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-  .fade-up { animation: fadeUp 0.8s ease-out forwards; }
-  .delay-1 { animation-delay: 0.1s; opacity: 0; } .delay-2 { animation-delay: 0.2s; opacity: 0; } .delay-3 { animation-delay: 0.3s; opacity: 0; }
 </style>
 </head>
 <body>
 
 <nav class="nav">
-  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="" class="nav-icon">Pro<span>Cripiq</span></a>
+  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="">PROCRIPIQ</a>
   <div class="nav-links">
-    <a href="index.html">Home</a>
     <a href="trading.html">Trading</a>
     <a href="data.html">Data</a>
     <a href="software.html">Software</a>
     <a href="design.html">Design</a>
     <a href="events.html" class="active">Events</a>
   </div>
+  <a class="nav-cta" href="trading.html">Live fleet &rarr;</a>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="trading.html">Trading</a>
+  <a href="data.html">Data</a>
+  <a href="software.html">Software</a>
+  <a href="design.html">Design</a>
+  <a href="events.html" class="active">Events</a>
+  <div class="mm-foot">ProCripiq &middot; procripiq@proton.me</div>
+</div>
 
-<section class="hero">
-  <div class="hero-badge fade-up">Next Event</div>
-  <h1 class="fade-up delay-1">Gen<span class="accent">Pop</span></h1>
-  <div class="subtitle fade-up delay-2">K-Pop Club Night</div>
-  <p class="fade-up delay-3">The ultimate K-pop club experience. Music, dancing, and culture — all night long.</p>
-
-  <div class="event-info fade-up delay-3">
-    <div class="info-item">
-      <div class="icon">&#128197;</div>
-      <div class="label">Date</div>
-      <div class="value">TBA</div>
-    </div>
-    <div class="info-item">
-      <div class="icon">&#128205;</div>
-      <div class="label">Venue</div>
-      <div class="value">TBA</div>
-    </div>
-    <div class="info-item">
-      <div class="icon">&#128336;</div>
-      <div class="label">Time</div>
-      <div class="value">TBA</div>
-    </div>
-    <div class="info-item">
-      <div class="icon">&#127915;</div>
-      <div class="label">Tickets</div>
-      <div class="value">TBA</div>
-    </div>
+<header class="pg-hero">
+  <h1 class="giant">GEN<span style="color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)">POP</span></h1>
+  <span class="script">soon</span>
+  <img class="obj" src="assets/img/obj-events.webp" alt="" loading="lazy">
+  <div class="subtitle">K-Pop Club Night &middot; by ProCripiq</div>
+  <div class="intro">
+    <p>The ultimate K-pop club experience. Music, dancing, and culture — all night long.</p>
   </div>
+  <div class="event-specs">
+    <div class="spec"><span class="k">Date</span><span class="v">TBA</span></div>
+    <div class="spec"><span class="k">Venue</span><span class="v">TBA</span></div>
+    <div class="spec"><span class="k">Time</span><span class="v">TBA</span></div>
+    <div class="spec"><span class="k">Tickets</span><span class="v">TBA</span></div>
+  </div>
+  <a class="pill solid" href="mailto:procripiq@proton.me?subject=GenPop">Get notified &rarr;</a>
+</header>
 
-  <a href="#" class="cta-btn fade-up delay-3">Get Tickets</a>
-</section>
-
+<main>
 <section class="section">
-  <div class="section-header">
-    <h2>The Lineup</h2>
-    <p>DJs and performers bringing the K-pop energy all night.</p>
-  </div>
-  <div class="lineup">
-    <div class="lineup-card"><div class="lineup-avatar">DJ</div><div><h3>DJ TBA</h3><p>K-Pop &middot; Open set</p></div></div>
-    <div class="lineup-card"><div class="lineup-avatar">DJ</div><div><h3>DJ TBA</h3><p>K-Pop &middot; Main set</p></div></div>
-    <div class="lineup-card"><div class="lineup-avatar">DJ</div><div><h3>DJ TBA</h3><p>K-Pop &middot; Closing set</p></div></div>
-    <div class="lineup-card"><div class="lineup-avatar">&#127908;</div><div><h3>Special Guest</h3><p>Performance &middot; TBA</p></div></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-header">
+  <div class="section-head">
     <h2>What To Expect</h2>
     <p>More than just a club night — a full K-pop experience.</p>
   </div>
   <div class="expect-grid">
-    <div class="expect-card"><div class="icon">&#127925;</div><h3>K-Pop All Night</h3><p>From BTS to NewJeans — the biggest hits and deepest cuts, all night long.</p></div>
-    <div class="expect-card"><div class="icon">&#128131;</div><h3>Dance Circle</h3><p>Open dance floor with K-pop choreography sessions and random play dance.</p></div>
-    <div class="expect-card"><div class="icon">&#127881;</div><h3>Community</h3><p>Meet fellow K-pop fans, swap photocards, and celebrate the culture together.</p></div>
+    <div class="expect-card"><span class="num">01</span><h3>K-Pop All Night</h3><p>From BTS to NewJeans — the biggest hits and deepest cuts, all night long.</p></div>
+    <div class="expect-card"><span class="num">02</span><h3>Dance Circle</h3><p>Open dance floor with K-pop choreography sessions and random play dance.</p></div>
+    <div class="expect-card"><span class="num">03</span><h3>Community</h3><p>Meet fellow K-pop fans, swap photocards, and celebrate the culture together.</p></div>
   </div>
 </section>
 
-<section class="section">
-  <div class="section-header">
+<section class="section" style="padding-top:0">
+  <div class="section-head">
     <h2>Event Poster</h2>
-    <p>Official GenPop flyer — coming soon.</p>
+    <p>Official GenPop flyer — in design.</p>
   </div>
-  <div class="poster-placeholder">
-    <div class="icon">&#127912;</div>
-    <p>Poster design in progress<br>Check back soon</p>
+  <div class="poster-frame">
+    <span class="w-top">GenPop &middot; K-Pop Club Night</span>
+    <span class="w-mid">Poster<br>In<br>Progress</span>
+    <span class="w-bot">&mdash; in progress</span>
   </div>
 </section>
+</main>
 
 <footer class="footer">
-  <p>Gen<span>Pop</span> &middot; K-Pop Club Night by ProCripiq</p>
-  <p>For enquiries: <a href="mailto:procripiq@proton.me" style="color: #6B7280; text-decoration: none;">procripiq@proton.me</a></p>
+  <div class="footer-inner">
+    <a class="footer-giant" href="mailto:procripiq@proton.me">Let&rsquo;s talk.</a>
+    <img src="hero-logo.svg" class="hero-logo" alt="ProCripiq" title="Click to replay">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="trading.html">Trading</a>
+        <a href="data.html">Data</a>
+        <a href="software.html">Software</a>
+        <a href="design.html">Design</a>
+        <a href="events.html">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:procripiq@proton.me">procripiq@proton.me</a>
+        <a href="https://github.com/procripiq">github.com/procripiq</a>
+      </div>
+    </div>
+    <div class="footer-small">
+      <span>&copy; GenPop &middot; K-Pop Club Night by ProCripiq</span>
+      <span>procripiq@proton.me</span>
+    </div>
+  </div>
 </footer>
 
+<script src="assets/js/site.js?v=1" defer></script>
 </body>
 </html>

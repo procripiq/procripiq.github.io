@@ -3,73 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCripiq — Software</title>
+<title>ProCripiq — Software: whalewatch</title>
+<meta name="description" content="whalewatch — a free, open-source Hyperliquid terminal in a single file: whale wallet tracker, HYPE buyback ledger, charts for 930+ markets, built-in chat. Read-only by design.">
+<meta property="og:title" content="ProCripiq — Software we use, shared with you.">
+<meta property="og:description" content="whalewatch: a Hyperliquid terminal in a single file — free, MIT-licensed, read-only by design.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', -apple-system, sans-serif; background: #0A0E17; color: #E5E7EB; overflow-x: hidden; line-height: 1.6; }
-  a { text-decoration: none; color: inherit; }
+  .pg-hero .script { right: 26vw; top: 30%; }
+  .product { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 46px; }
+  .product-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .product-head h3 { font-family: var(--display); font-size: 40px; font-weight: 400; color: var(--text); text-transform: uppercase; letter-spacing: .02em; }
+  .tag { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 5px 13px; border-radius: 999px; }
+  .tag-live { color: var(--pos); border: 1px solid rgba(200,255,46,.4); background: rgba(200,255,46,.07); }
+  .tag-free { color: var(--cream); border: 1px solid rgba(232,220,201,.35); background: rgba(232,220,201,.06); }
+  .product-sub { font-size: 16px; color: var(--muted); max-width: 760px; margin-bottom: 34px; }
 
-  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,14,23,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .nav-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-  .nav-icon { width: 26px; height: 26px; }
-  .nav-logo span { color: #00D4FF; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { color: #9CA3AF; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: #fff; }
-
-  .hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 160px 40px 60px; background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 60%), #0A0E17; }
-  .hero-badge { display: inline-block; padding: 6px 16px; margin-bottom: 24px; border: 1px solid rgba(0,212,255,0.3); border-radius: 100px; font-size: 12px; font-weight: 600; color: #00D4FF; letter-spacing: 1px; text-transform: uppercase; background: rgba(0,212,255,0.05); }
-  .hero h1 { font-size: 48px; font-weight: 800; color: #fff; letter-spacing: -1.5px; line-height: 1.1; max-width: 700px; margin-bottom: 24px; }
-  .hero h1 .accent { color: #00D4FF; }
-  .hero p { font-size: 20px; color: #9CA3AF; max-width: 640px; }
-
-  .section { padding: 70px 60px; max-width: 1200px; margin: 0 auto; }
-  .section-header { text-align: center; margin-bottom: 50px; }
-  .section-header h2 { font-size: 36px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 16px; }
-  .section-header p { font-size: 17px; color: #9CA3AF; max-width: 640px; margin: 0 auto; }
-
-  .product { background: #111827; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 48px; margin-bottom: 40px; }
-  .product-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-  .product-head h3 { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
-  .tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
-  .tag-live { color: #34D399; border: 1px solid rgba(52,211,153,0.4); background: rgba(52,211,153,0.08); }
-  .tag-soon { color: #FBBF24; border: 1px solid rgba(251,191,36,0.4); background: rgba(251,191,36,0.08); }
-  .tag-free { color: #00D4FF; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.08); }
-  .product-sub { font-size: 17px; color: #9CA3AF; max-width: 760px; margin-bottom: 28px; }
-
-  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
-  .shots a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s, border-color 0.2s; }
-  .shots a:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.3); }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 36px; }
+  .shots a { display: block; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .shots a:hover { transform: translateY(-3px); border-color: rgba(200,255,46,.3); }
   .shots img { width: 100%; display: block; }
-  .shots .cap { display: block; font-size: 12px; color: #6B7280; padding: 8px 12px; background: #0D1320; }
+  .shots .cap { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); padding: 10px 14px; background: #0A0D0C; }
 
-  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
-  .feat { background: #0D1320; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 18px; }
-  .feat .fi { font-size: 18px; margin-bottom: 8px; }
-  .feat h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
-  .feat p { font-size: 13px; color: #9CA3AF; line-height: 1.5; }
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+  .feat { background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
+  .feat .fi { margin-bottom: 12px; }
+  .feat .fi svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .feat h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .feat p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 
-  .dl-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-  .dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 10px; color: #00D4FF; font-size: 14px; font-weight: 600; transition: background 0.2s; }
-  .dl-btn:hover { background: rgba(0,212,255,0.2); }
-  .dl-btn.primary { background: rgba(0,212,255,0.2); }
-  .dl-btn.disabled { border-color: rgba(255,255,255,0.08); color: #4B5563; background: rgba(255,255,255,0.02); cursor: default; }
-  .dl-btn.disabled:hover { background: rgba(255,255,255,0.02); }
-  .dl-note { font-size: 13px; color: #6B7280; margin-top: 14px; }
-  .dl-note a { color: #00D4FF; }
-  .dl-note code { background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 5px; font-size: 12px; }
+  .dl-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .dl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 26px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; transition: border-color .2s, transform .2s;
+  }
+  .dl-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .dl-btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .dl-btn.primary:hover { box-shadow: 0 6px 24px rgba(200,255,46,.25); }
+  .dl-note { font-size: 13px; color: var(--muted); margin-top: 18px; max-width: 760px; }
+  .dl-note code { background: rgba(255,255,255,.06); padding: 2px 7px; border-radius: 3px; font-family: var(--mono); font-size: 12px; }
 
-  .footer { padding: 40px 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); background: #080B12; }
-  .footer p { font-size: 14px; color: #6B7280; }
-  .footer p span { color: #00D4FF; font-weight: 600; }
-
-  @media (max-width: 900px) {
-    .nav { padding: 16px 24px; } .nav-links { display: none; }
-    .hero h1 { font-size: 32px; }
-    .section { padding: 50px 24px; }
-    .product { padding: 28px; }
+  @media (max-width: 820px) {
+    .product { padding: 26px; }
     .shots { grid-template-columns: 1fr; }
     .feat-grid { grid-template-columns: 1fr; }
   }
@@ -78,47 +56,61 @@
 <body>
 
 <nav class="nav">
-  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="" class="nav-icon">Pro<span>Cripiq</span></a>
+  <a href="index.html" class="nav-logo"><img src="icon.svg" alt="">PROCRIPIQ</a>
   <div class="nav-links">
-    <a href="index.html">Home</a>
     <a href="trading.html">Trading</a>
     <a href="data.html">Data</a>
     <a href="software.html" class="active">Software</a>
     <a href="design.html">Design</a>
     <a href="events.html">Events</a>
   </div>
+  <a class="nav-cta" href="trading.html">Live fleet &rarr;</a>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="trading.html">Trading</a>
+  <a href="data.html">Data</a>
+  <a href="software.html" class="active">Software</a>
+  <a href="design.html">Design</a>
+  <a href="events.html">Events</a>
+  <div class="mm-foot">ProCripiq &middot; procripiq@proton.me</div>
+</div>
 
-<section class="hero">
-  <div class="hero-badge">Open Source</div>
-  <h1>Software we use, <span class="accent">shared with you.</span></h1>
-  <p>Tools built for our own trading operations — free, open source, and respectful of your machine. No accounts, no telemetry, no keys ever required.</p>
-</section>
+<header class="pg-hero">
+  <h1 class="giant">SOFT<span style="color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)">WARE</span></h1>
+  <span class="script">open source</span>
+  <img class="obj" src="assets/img/obj-software.webp" alt="" loading="lazy">
+  <div class="intro">
+    <span class="mono-tag">Open source &middot; MIT</span>
+    <p>Software we use, shared with you — tools built for our own trading operations. No accounts, no telemetry, no keys ever required.</p>
+  </div>
+</header>
 
+<main>
 <section class="section">
   <div class="product">
     <div class="product-head">
       <h3>whalewatch</h3>
-      <span class="tag tag-live">v1.1 · linux live</span>
-      <span class="tag tag-free">free · MIT</span>
-      
+      <span class="tag tag-live">v1.1 &middot; linux live</span>
+      <span class="tag tag-free">free &middot; MIT</span>
     </div>
     <p class="product-sub">A Hyperliquid terminal in a single file: whale wallet tracker, the exact ledger of the HYPE buyback program, charts for 930+ markets (crypto, stocks, commodities, FX, pre-IPO), and a built-in community chat. Read-only by design — it can never touch your money.</p>
 
     <div class="shots">
-      <a href="images/whalewatch/whales.png" target="_blank"><img src="images/whalewatch/whales.png" alt="whalewatch whales page" loading="lazy"><span class="cap">whale tracker — balances, positions, equity curves, live pipeline events</span></a>
-      <a href="images/whalewatch/buybacks.png" target="_blank"><img src="images/whalewatch/buybacks.png" alt="whalewatch buybacks page" loading="lazy"><span class="cap">the HYPE buyback ledger — fill-exact since May 2025, updating live</span></a>
-      <a href="images/whalewatch/charts.png" target="_blank"><img src="images/whalewatch/charts.png" alt="whalewatch charts page" loading="lazy"><span class="cap">930+ markets — crypto, stocks, gold, oil, forex, pre-IPO</span></a>
-      <a href="images/whalewatch/chat.png" target="_blank"><img src="images/whalewatch/chat.png" alt="whalewatch chat page" loading="lazy"><span class="cap">built-in community chat — no accounts, powered by open relays</span></a>
+      <a href="images/whalewatch/whales.png" target="_blank" rel="noopener"><img src="images/whalewatch/whales.png" alt="whalewatch whales page" loading="lazy"><span class="cap">whale tracker — balances, positions, equity curves, live pipeline events</span></a>
+      <a href="images/whalewatch/buybacks.png" target="_blank" rel="noopener"><img src="images/whalewatch/buybacks.png" alt="whalewatch buybacks page" loading="lazy"><span class="cap">the HYPE buyback ledger — fill-exact since May 2025, updating live</span></a>
+      <a href="images/whalewatch/charts.png" target="_blank" rel="noopener"><img src="images/whalewatch/charts.png" alt="whalewatch charts page" loading="lazy"><span class="cap">930+ markets — crypto, stocks, gold, oil, forex, pre-IPO</span></a>
+      <a href="images/whalewatch/chat.png" target="_blank" rel="noopener"><img src="images/whalewatch/chat.png" alt="whalewatch chat page" loading="lazy"><span class="cap">built-in community chat — no accounts, powered by open relays</span></a>
     </div>
 
     <div class="feat-grid">
-      <div class="feat"><div class="fi">◉</div><h4>Whale tracking</h4><p>Watch any Hyperliquid wallet — positions, liquidation distance, equity curves, cross-chain balances, big-move alerts.</p></div>
-      <div class="feat"><div class="fi">↻</div><h4>Buyback ledger</h4><p>Every HYPE buyback fill since May 2025, exact to the cent — $1.37B+ tracked and counting, live as it happens.</p></div>
-      <div class="feat"><div class="fi">↗</div><h4>Market charts</h4><p>Full candlestick terminal with zoom, crosshair, favorites, grid view and CSV export across 12 exchanges-in-one.</p></div>
-      <div class="feat"><div class="fi">✎</div><h4>Community chat</h4><p>A shared channel for everyone running the app — keypair identity, no sign-up, powered by open nostr relays.</p></div>
-      <div class="feat"><div class="fi">⛨</div><h4>Read-only &amp; local</h4><p>No keys, no accounts, no telemetry. Runs entirely on your machine — it can never move your money.</p></div>
-      <div class="feat"><div class="fi">⤓</div><h4>Backup &amp; restore</h4><p>One file carries your whole setup — wallets, favorites, settings. Move machines in seconds.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></div><h4>Whale tracking</h4><p>Watch any Hyperliquid wallet — positions, liquidation distance, equity curves, cross-chain balances, big-move alerts.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h4>Buyback ledger</h4><p>Every HYPE buyback fill since May 2025, exact to the cent — $1.37B+ tracked and counting, live as it happens.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h4>Market charts</h4><p>Full candlestick terminal with zoom, crosshair, favorites, grid view and CSV export across 12 exchanges-in-one.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div><h4>Community chat</h4><p>A shared channel for everyone running the app — keypair identity, no sign-up, powered by open nostr relays.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/></svg></div><h4>Read-only &amp; local</h4><p>No keys, no accounts, no telemetry. Runs entirely on your machine — it can never move your money.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></div><h4>Backup &amp; restore</h4><p>One file carries your whole setup — wallets, favorites, settings. Move machines in seconds.</p></div>
     </div>
 
     <div class="dl-row">
@@ -130,11 +122,34 @@
     <p class="dl-note">Debian/Ubuntu: download the <code>.deb</code> and double-click. Other Linux: grab the portable zip. Windows: unzip and run whalewatch.exe — SmartScreen may prompt on first run (unsigned app): more info → run anyway. macOS (Apple silicon): unzip and open whalewatch.app — first run use right-click → open (Gatekeeper prompt for unsigned apps). Intel Macs run it via Rosetta automatically.</p>
   </div>
 </section>
+</main>
 
 <footer class="footer">
-  <p>Built by <span>ProCripiq</span> &middot; Trading &middot; Design &middot; Events</p>
-  <p>For enquiries: <a href="mailto:procripiq@proton.me" style="color: #6B7280; text-decoration: none;">procripiq@proton.me</a></p>
+  <div class="footer-inner">
+    <a class="footer-giant" href="mailto:procripiq@proton.me">Let&rsquo;s talk.</a>
+    <img src="hero-logo.svg" class="hero-logo" alt="ProCripiq" title="Click to replay">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="trading.html">Trading</a>
+        <a href="data.html">Data</a>
+        <a href="software.html">Software</a>
+        <a href="design.html">Design</a>
+        <a href="events.html">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:procripiq@proton.me">procripiq@proton.me</a>
+        <a href="https://github.com/procripiq">github.com/procripiq</a>
+      </div>
+    </div>
+    <div class="footer-small">
+      <span>&copy; ProCripiq</span>
+      <span>Trading &middot; Data &middot; Software &middot; Design &middot; Events</span>
+    </div>
+  </div>
 </footer>
 
+<script src="assets/js/site.js?v=1" defer></script>
 </body>
 </html>
