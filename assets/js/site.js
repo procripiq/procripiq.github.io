@@ -115,6 +115,7 @@
 
   /* ------------------------------------------------ hero-logo replay */
   document.querySelectorAll('img.hero-logo').forEach(function (logo) {
+    if (reduced) { logo.setAttribute('src', 'logo-static.svg'); return; }
     var cooling = false;
     function replay() {
       if (cooling) return;
