@@ -253,7 +253,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* mascot — hangs from the chapter's top divider line, pivot at the grip */
 .mascot {
   position: absolute; z-index: 3; top: -4px; width: 58px; height: auto;
-  transform-origin: 62% 7%;
+  transform-origin: 9% 6%;
   animation: swing 5.5s ease-in-out infinite alternate;
 }
 @keyframes swing {
@@ -325,7 +325,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   font-size: clamp(60px, 11vw, 180px); line-height: .85; display: block;
 }
 .footer-giant:hover { color: var(--accent); }
-.footer-logo { width: min(560px, 80vw); height: auto; margin: 50px 0; cursor: pointer; display: block; }
+.hero-logo { width: min(560px, 80vw); height: auto; margin: 50px 0; cursor: pointer; display: block; }
 .footer-cols { display: flex; gap: 80px; flex-wrap: wrap; margin-bottom: 50px; }
 .footer-col h4 { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .footer-col a { display: block; font-size: 14px; color: var(--text); padding: 4px 0; transition: color .2s; }

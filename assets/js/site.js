@@ -122,7 +122,7 @@
       cooling = true;
       var src = logo.getAttribute('src').split('?')[0];
       logo.setAttribute('src', src + '?r=' + Date.now());
-      setTimeout(function () { cooling = false; }, 6000);
+      setTimeout(function () { cooling = false; }, 5400);
     }
     logo.addEventListener('click', replay);
     if ('IntersectionObserver' in window) {
