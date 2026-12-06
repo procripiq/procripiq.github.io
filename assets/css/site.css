@@ -236,7 +236,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .chapter-meta {
   position: relative; z-index: 4;
   display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 40px; max-width: 1280px; margin: -30px auto 0; padding: 0 40px;
+  gap: 40px; max-width: 1280px; margin: 110px auto 0; padding: 0 40px;
 }
 .chapter-left { max-width: 340px; }
 .chapter-left .num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .14em; }
@@ -253,8 +253,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* mascot — hangs off the top edge of a letter, pivoting at the hand */
 .mwrap { position: relative; }
 .mascot {
-  position: absolute; z-index: 3; width: .52em; height: auto;
-  top: -0.12em; left: -0.03em; transform-origin: 55% 48%;
+  position: absolute; z-index: 3; width: .40em; height: auto;
+  top: .72em; left: -0.03em; transform-origin: 55% 45%;
   animation: swing 5.5s ease-in-out infinite alternate;
 }
 @keyframes swing {
@@ -363,14 +363,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .hero-links ul { grid-template-columns: 1fr; padding: 0; }
   .hero-links li { border-left: none; }
   .hero-links li:last-child { border-right: none; }
-  .chapter { padding: 80px 0 70px; }
+  .chapter { padding: 110px 0 70px; }
   .chapter-word { padding: 0 20px; font-size: 28vw; }
-  /* render floats over the giant word only — meta starts clear below it */
+  /* render in flow after the word — floats up over the letters via
+     data-float transform, but never over meta and never clipped */
   .chapter-obj {
-    top: 0; left: 50% !important; right: auto !important;
-    width: 70vw; margin-left: -35vw;
+    position: relative; top: auto; left: auto !important; right: auto !important;
+    display: block; width: 70vw; margin: -12vw auto 0;
   }
-  .chapter-meta { flex-direction: column; align-items: flex-start; padding: 0 20px; margin-top: 12px; gap: 20px; }
+  .chapter-meta { flex-direction: column; align-items: flex-start; padding: 0 20px; margin-top: 44px; gap: 20px; }
   .chapter-right { text-align: left; }
   .manifesto { padding: 100px 20px; }
   .pg-hero { padding: 140px 20px 60px; }
