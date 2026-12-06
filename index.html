@@ -59,10 +59,9 @@
 
 <!-- 01 / TRADING -->
 <section class="chapter" aria-label="Trading">
-  <h2 class="chapter-word" data-drift="left">TRAD<span class="outline">ING</span></h2>
+  <h2 class="chapter-word" data-drift="left"><span class="mwrap">T<img class="mascot" src="icon.svg" alt=""></span>RAD<span class="outline">ING</span></h2>
   <img class="chapter-obj right" data-float src="assets/img/obj-trading.webp" alt="" loading="lazy">
   <span class="chapter-script" style="right:24vw;top:26%">live</span>
-  <img class="mascot" src="icon.svg" alt="" style="left:13vw">
   <div class="chapter-meta">
     <div class="chapter-left">
       <div class="num">01 /</div>
@@ -114,10 +113,9 @@
 
 <!-- 04 / DESIGN -->
 <section class="chapter" aria-label="Design">
-  <h2 class="chapter-word" data-drift="right"><span class="outline">DE</span>SIGN</h2>
+  <h2 class="chapter-word" data-drift="right"><span class="outline">DE</span>SIG<span class="mwrap">N<img class="mascot" src="icon.svg" alt=""></span></h2>
   <img class="chapter-obj left" data-float src="assets/img/obj-design.webp" alt="" loading="lazy">
   <span class="chapter-script" style="left:30vw;top:22%">soon</span>
-  <img class="mascot" src="icon.svg" alt="" style="right:10vw">
   <div class="chapter-meta">
     <div class="chapter-left">
       <div class="num">04 /</div>
@@ -213,12 +211,19 @@
     if (!res.length) return;
     res.sort(function (a, b) { return freshness(b) - freshness(a); });
     var d = res[0], f = d.fleet || {};
-    var pnl = f.pnl_24h_pct_mean;
-    var pnlTxt = (pnl === null || pnl === undefined || isNaN(pnl)) ? '' :
-      ' &middot; 24h ' + (pnl >= 0 ? '+' : '') + Number(pnl).toFixed(2) + '%';
-    el.innerHTML = '<span class="arr">&rarr;</span><span>Fleet: ' +
-      (f.bots_live != null ? f.bots_live : '–') + '/' +
-      (f.bots_total != null ? f.bots_total : '–') + ' bots live' + pnlTxt + '</span>';
+    function pct(v) {
+      if (v === null || v === undefined || isNaN(v)) return '';
+      return (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2) + '%';
+    }
+    var net = ' &middot; net PnL ' + (pct(f.pnl_pct_mean) || '—');
+    var txt;
+    if (f.paused || f.bots_live === 0) {
+      txt = 'Fleet paused' + net;
+    } else {
+      txt = 'Fleet: ' + (f.bots_live != null ? f.bots_live : '–') + '/' +
+            (f.bots_total != null ? f.bots_total : '–') + ' bots live' + net;
+    }
+    el.innerHTML = '<span class="arr">&rarr;</span><span>' + txt + '</span>';
   });
 })();
 </script>

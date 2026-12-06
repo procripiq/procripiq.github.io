@@ -250,15 +250,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .chapter-right { max-width: 400px; text-align: right; }
 .chapter-right p { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
 
-/* mascot hanging off a word edge */
+/* mascot — hangs off the top edge of a letter, pivoting at the hand */
+.mwrap { position: relative; }
 .mascot {
-  position: absolute; z-index: 3; width: 54px; height: auto;
-  top: -8px; transform-origin: 50% 6%;
+  position: absolute; z-index: 3; width: .52em; height: auto;
+  top: -0.12em; left: -0.03em; transform-origin: 55% 48%;
   animation: swing 5.5s ease-in-out infinite alternate;
 }
 @keyframes swing {
-  from { transform: rotate(-6deg); }
-  to { transform: rotate(7deg); }
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(6deg); }
 }
 
 /* ------------------------------------------------------------------ manifesto */
@@ -363,11 +364,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .hero-links li { border-left: none; }
   .hero-links li:last-child { border-right: none; }
   .chapter { padding: 80px 0 70px; }
-  .chapter-word { padding: 0 20px; font-size: clamp(70px, 23vw, 200px); }
-  .chapter-obj { width: clamp(160px, 44vw, 260px); }
-  .chapter-obj.right { right: 2vw; }
-  .chapter-obj.left { left: 2vw; }
-  .chapter-meta { flex-direction: column; align-items: flex-start; padding: 0 20px; margin-top: -14px; gap: 20px; }
+  .chapter-word { padding: 0 20px; font-size: 28vw; }
+  /* render floats over the giant word only — meta starts clear below it */
+  .chapter-obj {
+    top: 0; left: 50% !important; right: auto !important;
+    width: 70vw; margin-left: -35vw;
+  }
+  .chapter-meta { flex-direction: column; align-items: flex-start; padding: 0 20px; margin-top: 12px; gap: 20px; }
   .chapter-right { text-align: left; }
   .manifesto { padding: 100px 20px; }
   .pg-hero { padding: 140px 20px 60px; }
